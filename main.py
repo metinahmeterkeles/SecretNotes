@@ -59,10 +59,11 @@ def deleteBoxMessage():
     masterkey_entry.delete(0, tkinter.END)
 
 def saveFile(title_message, secret_message):
-    with open("secret.txt", "w") as file:
+    with open("secret.txt", "a") as file:
         file.write(title_message)
         file.write("\n")
         file.write(secret_message)
+        file.write("\n")
 
 def saveEncryptMessage():
     if(title_entry.get() == "" or masterkey_entry.get() == "" or secret_text.get("1.0", tkinter.END) == ""):
@@ -85,6 +86,8 @@ def decryptMessage():
     masterkey_message=masterkey_entry.get()
     decoded_message=decode(masterkey_message,secret_message)
     print(f"decoded_message: {decoded_message}")
+    secret_text.delete("1.0", tkinter.END)
+    secret_text.insert("1.0", decoded_message)
 
 saveEncrpytButton = tkinter.Button()
 saveEncrpytButton.config(text="Save & Encrypt",font=("Arial", 20),command=saveEncryptMessage)
